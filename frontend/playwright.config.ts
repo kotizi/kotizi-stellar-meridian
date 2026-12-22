@@ -29,6 +29,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:5000",
   },
-  // The dev server compiles each route on its first visit (and a build empties its cache).
+  // The dev server compiles each route on its first visit (and a build empties its cache), so a
+  // cold run, as in CI, is much slower than the defaults allow.
+  timeout: 60_000,
   expect: { timeout: 15_000 },
 });
