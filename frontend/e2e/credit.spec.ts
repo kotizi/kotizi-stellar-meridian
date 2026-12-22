@@ -6,6 +6,9 @@ import { closeStatus, createGroup, joinGroup } from "./helpers";
 // groups): its share is the only one eligible. The page's clock is moved past the 1-minute period
 // instead of waiting for it.
 test("the contemplated share sees its credit reserved for the property", async ({ page }) => {
+  // The longest flow (create, join, draw, credit): on a cold dev server, which compiles each route on
+  // its first visit, it doesn't fit the default 30 s.
+  test.slow();
   await page.clock.install();
   const name = await createGroup(page, { shares: 2 });
   await joinGroup(page, name);
